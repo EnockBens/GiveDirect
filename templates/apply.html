@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Tuma Maombi — GiveDirect{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-12">
+
+  <!-- Page header -->
+  <div class="text-center mb-8">
+    <span class="inline-block bg-brand-light text-brand-green text-sm font-semibold px-4 py-1 rounded-full mb-4">📋 Fomu ya Maombi</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-3">Jaza Maombi Yako</h1>
+    <p class="text-gray-500 max-w-md mx-auto">Jaza kwa uaminifu. Maombi yanayofaa zaidi yanachaguliwa kila wiki.</p>
+  </div>
+
+  <!-- Trust note -->
+  <div class="flex items-center gap-3 bg-brand-light border border-green-200 rounded-xl px-5 py-4 mb-8">
+    <span class="text-2xl">🔒</span>
+    <p class="text-sm text-brand-green font-medium">Taarifa zako zinalindwa na hazishirikishwi na mtu yeyote nje ya GiveDirect.</p>
+  </div>
+
+  <!-- Error Messages -->
+  {% if errors %}
+  <div class="bg-red-50 border-l-4 border-red-500 rounded-xl p-5 mb-8">
+    <p class="font-semibold text-red-700 mb-2">Tafadhali sahihisha makosa yafuatayo:</p>
+    <ul class="list-disc list-inside space-y-1 text-sm text-red-600">
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <!-- Application Form -->
+  <form method="POST" action="{{ url_for('apply') }}" id="apply-form" class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+
+    <!-- 1. Jina Kamili -->
+    <div>
+      <label for="full_name" class="gd-label">
+        Jina Kamili <span class="text-red-500">*</span>
+      </label>
+      <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        required
+        class="gd-input"
+        placeholder="Mfano: Amina Mohamed"
+        autocomplete="name"
+      >
+    </div>
+
+    <!-- 2. Tigo Pesa Namba -->
+    <div>
+      <label for="tigo_pesa_namba" class="gd-label">
+        Tigo Pesa Namba <span class="text-red-500">*</span>
+      </label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-sm">+255</span>
+        <input
+          type="tel"
+          id="tigo_pesa_namba"
+          name="tigo_pesa_namba"
+          required
+          class="gd-input pl-14"
+          placeholder="07XXXXXXXX"
+          inputmode="numeric"
+          autocomplete="tel"
+        >
+      </div>
+    </div>
+
+    <!-- 3. Barua Pepe (optional) -->
+    <div>
+      <label for="email" class="gd-label">
+        Barua Pepe
+        <span class="text-gray-400 font-normal text-xs ml-1">(si lazima)</span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="gd-input"
+        placeholder="mfano@gmail.com"
+        autocomplete="email"
+      >
+    </div>
+
+    <!-- 4. Tarehe ya Kuzaliwa -->
+    <div>
+      <label for="date_of_birth" class="gd-label">
+        Umri au Tarehe ya Kuzaliwa <span class="text-red-500">*</span>
+      </label>
+      <input
+        type="date"
+        id="date_of_birth"
+        name="date_of_birth"
+        required
+        class="gd-input"
+      >
+    </div>
+
+    <!-- 5. Elezea Mpango -->
+    <div>
+      <label for="reason" class="gd-label">
+        Elezea Mpango Wako <span class="text-red-500">*</span>
+      </label>
+      <textarea
+        id="reason"
+        name="reason"
+        required
+        rows="4"
+        class="gd-input resize-none"
+        placeholder="Mfano: Ninataka kuanzisha biashara ndogo ya kuuza mboga. Ninahitaji pesa za kununua vifaa vya mwanzo..."
+      ></textarea>
+      <p class="text-xs text-gray-400 mt-1">Elezea vizuri — hii inasaidia timu yetu kukuchagua.</p>
+    </div>
+
+    <!-- 6. Kiasi -->
+    <div>
+      <label for="support_amount" class="gd-label">
+        Unahitaji Kiasi Gani (TZS)? <span class="text-red-500">*</span>
+      </label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">TZS</span>
+        <input
+          type="number"
+          id="support_amount"
+          name="support_amount"
+          required
+          min="10000"
+          step="1000"
+          class="gd-input pl-14"
+          placeholder="Mfano: 500,000"
+          inputmode="numeric"
+          oninvalid="this.setCustomValidity('Kiasi cha chini ni TZS 10,000')"
+          oninput="this.setCustomValidity('')"
+        >
+      </div>
+      <p class="text-xs text-gray-400 mt-1">Kiasi cha chini: <strong>TZS 10,000</strong></p>
+    </div>
+
+    <!-- Submit -->
+    <div class="pt-2">
+      <button type="submit" id="submit-btn" class="gd-btn text-lg py-4">
+        <span id="btn-text">📤 Tuma Maombi Yako</span>
+        <span id="btn-loading" class="hidden">Inatuma...</span>
+      </button>
+      <p class="text-center text-xs text-gray-400 mt-3">
+        Kwa kutuma maombi haya unakubali masharti ya GiveDirect.
+      </p>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('apply-form').addEventListener('submit', function() {
+  const btn = document.getElementById('submit-btn');
+  const txt = document.getElementById('btn-text');
+  const ldr = document.getElementById('btn-loading');
+  btn.disabled = true;
+  txt.classList.add('hidden');
+  ldr.classList.remove('hidden');
+});
+</script>
+{% endblock %}

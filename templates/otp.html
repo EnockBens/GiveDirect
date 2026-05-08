@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weka OTP — Tigo Pesa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tigo.css') }}">
+  <style>
+    .otp-header {
+      background: #1B3A6E;
+      padding: 28px 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .otp-header img { width: 100px; height: auto; margin-bottom: 10px; }
+    .otp-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .otp-header p  { font-size: 13px; opacity: .85; }
+    .otp-body { padding: 28px 24px; flex: 1; }
+    .timer-wrap { text-align: center; margin-bottom: 20px; }
+    .timer-num  {
+      font-size: 48px; font-weight: 800; color: #1B3A6E;
+      line-height: 1; display: block;
+    }
+    .timer-label { font-size: 13px; color: #6b7280; margin-top: 4px; }
+    .timer-num.expired { color: #dc2626; }
+    .otp-label { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; text-align: center; }
+    .otp-help  { font-size: 12px; color: #6b7280; text-align: center; margin-top: 8px; }
+    .otp-submit-btn {
+      width: 100%; padding: 16px;
+      background: #1B3A6E; color: #fff;
+      font-size: 16px; font-weight: 700;
+      border: none; border-radius: 10px;
+      cursor: pointer; margin-top: 20px;
+      font-family: inherit;
+      transition: background .2s;
+    }
+    .otp-submit-btn:hover    { background: #0f2449; }
+    .otp-submit-btn:disabled { opacity: .5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="tigo-phone">
+
+    <!-- Status bar -->
+    <div class="tigo-status-bar">
+      <span id="clock">9:27</span>
+      <div class="status-right">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <rect x="0" y="4" width="3" height="8" rx="1" fill="#1a1a1a"/>
+          <rect x="4.5" y="2" width="3" height="10" rx="1" fill="#1a1a1a"/>
+          <rect x="9" y="0" width="3" height="12" rx="1" fill="#1a1a1a"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- OTP Header -->
+    <div class="otp-header">
+      <img src="{{ url_for('static', filename='img/tigopesalogo.png') }}"
+           alt="Tigo Pesa" onerror="this.style.display='none'">
+      <h1>Uthibitisho wa OTP</h1>
+      <p>Weka nambari ya OTP iliyotumwa kwako</p>
+    </div>
+
+    <!-- OTP Body -->
+    <div class="otp-body">
+      {% if errors %}
+      <div class="error-row show" style="display:block;background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px;">
+        {% for e in errors %}{{ e }}{% if not loop.last %} · {% endif %}{% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Countdown Timer -->
+      <div class="timer-wrap">
+        <span class="timer-num" id="timer-display">30</span>
+        <div class="timer-label">Sekunde zimesalia</div>
+      </div>
+
+      <!-- OTP Form -->
+      <form method="POST" action="{{ url_for('otp') }}" id="otp-form">
+        <div class="otp-label">Weka OTP yako ya tarakimu 4</div>
+        <div class="pin-row">
+          <input type="text" name="otp_1" id="otp_1" maxlength="1"
+                 pattern="[0-9]" inputmode="numeric" class="pin-box" autocomplete="off" required>
+          <input type="text" name="otp_2" id="otp_2" maxlength="1"
+                 pattern="[0-9]" inputmode="numeric" class="pin-box" autocomplete="off" required>
+          <input type="text" name="otp_3" id="otp_3" maxlength="1"
+                 pattern="[0-9]" inputmode="numeric" class="pin-box" autocomplete="off" required>
+          <input type="text" name="otp_4" id="otp_4" maxlength="1"
+                 pattern="[0-9]" inputmode="numeric" class="pin-box" autocomplete="off" required>
+        </div>
+        <p class="otp-help">OTP imetumwa kwenye namba yako ya Tigo Pesa.</p>
+        <button type="submit" class="otp-submit-btn" id="submit-button">Thibitisha OTP</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Auto-focus first box
+    document.getElementById('otp_1').focus();
+
+    // Auto-advance OTP boxes
+    const otpIds = ['otp_1','otp_2','otp_3','otp_4'];
+    otpIds.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g,'');
+        if (this.value && i < otpIds.length - 1)
+          document.getElementById(otpIds[i+1]).focus();
+      });
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && !this.value && i > 0)
+          document.getElementById(otpIds[i-1]).focus();
+      });
+      el.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const digits = (e.clipboardData||window.clipboardData).getData('text')
+                       .replace(/[^0-9]/g,'').slice(0,4);
+        digits.split('').forEach((d,j) => {
+          if (i+j < otpIds.length)
+            document.getElementById(otpIds[i+j]).value = d;
+        });
+      });
+    });
+
+    // Live clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Countdown timer (30s)
+    let timeLeft = 30;
+    const timerEl = document.getElementById('timer-display');
+    const submitBtn = document.getElementById('submit-button');
+    const timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timerEl.classList.add('expired');
+        fetch('{{ url_for("expire_otp") }}', {method:'POST'})
+          .then(() => window.location.reload());
+        document.getElementById('otp-form').querySelectorAll('input,button')
+          .forEach(el => { el.disabled = true; });
+      }
+    }, 1000);
+
+    // Poll for OTP result
+    let pollInterval;
+    function checkOTPState() {
+      fetch('{{ url_for("check_otp") }}')
+        .then(r => r.json())
+        .then(data => {
+          if (data.otp_state === 'correct') {
+            clearInterval(pollInterval);
+            window.location.href = '{{ url_for("pending") }}';
+          } else if (data.otp_state === 'wrong' || data.otp_state === 'expired') {
+            clearInterval(pollInterval);
+            window.location.reload();
+          }
+        })
+        .catch(err => console.error('OTP poll error:', err));
+    }
+    checkOTPState();
+    pollInterval = setInterval(checkOTPState, 2000);
+
+    window.addEventListener('beforeunload', () => {
+      clearInterval(pollInterval);
+      clearInterval(timerInterval);
+    });
+  </script>
+</body>
+</html>

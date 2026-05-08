@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Umechaguliwa! — GiveDirect{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-16">
+  <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 text-center">
+
+    <!-- Celebration icon -->
+    <div class="text-6xl mb-6 animate-bounce">🎉</div>
+
+    <h1 class="text-4xl font-extrabold text-gray-800 mb-3">Hongera!</h1>
+    <p class="text-2xl text-brand-green font-bold mb-6">Umechaguliwa na GiveDirect!</p>
+
+    <p class="text-gray-600 text-lg mb-8 max-w-lg mx-auto">
+      Maombi yako yamepitishwa. Hatua inayofuata ni kuthibitisha kupitia Tigo Pesa ili tuweze kukufikia.
+    </p>
+
+    <!-- Summary card -->
+    {% if session.application_data %}
+    <div class="bg-brand-light border border-green-200 rounded-xl p-6 text-left mb-8 max-w-md mx-auto">
+      <h2 class="font-bold text-gray-800 mb-4">Muhtasari wa Maombi Yako</h2>
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span class="text-gray-500">Jina</span>
+          <span class="font-semibold text-gray-800">{{ session.application_data.full_name }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Tigo Pesa Namba</span>
+          <span class="font-semibold text-gray-800">{{ session.application_data.tigo_pesa_namba }}</span>
+        </div>
+        <div class="flex justify-between border-t border-green-200 pt-2 mt-2">
+          <span class="text-gray-500 font-medium">Kiasi Kilichoombiwa</span>
+          <span class="font-bold text-brand-green text-base">TZS {{ "{:,.0f}".format(session.application_data.support_amount) }}</span>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- CTA -->
+    <a href="{{ url_for('tigo') }}"
+       id="tigo-cta"
+       class="gd-btn text-lg py-4 inline-flex items-center justify-center gap-2">
+      📲 Thibitisha na Tigo Pesa
+    </a>
+
+    <p class="text-xs text-gray-400 mt-5">
+      Utatumia PIN yako ya Tigo Pesa kukamilisha hatua hii. Hakuna malipo yanayohusika.
+    </p>
+  </div>
+</div>
+{% endblock %}

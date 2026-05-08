@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Maombi Yamepokelewa — GiveDirect{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-20 text-center">
+  <div class="bg-white rounded-2xl shadow-lg p-10 md:p-14">
+
+    <!-- Success icon -->
+    <div class="w-24 h-24 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-8">
+      <svg class="w-14 h-14 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">Asante! 🙏</h1>
+    <p class="text-xl text-brand-green font-bold mb-6">Maombi Yako Yamepokelewa</p>
+
+    <div class="bg-brand-light border border-green-200 rounded-xl p-6 text-gray-700 mb-8 max-w-lg mx-auto">
+      <p class="text-lg font-medium">
+        Tutawasiliana nawe hivi karibuni kupitia namba yako ya Tigo Pesa.
+      </p>
+    </div>
+
+    <p class="text-gray-500 mb-8">
+      Timu yetu inakagua maombi yote na itawasiliana na waliochaguliwa ndani ya masaa 24–48.
+    </p>
+
+    <a href="{{ url_for('index') }}"
+       class="gd-btn inline-flex items-center justify-center gap-2 px-8 py-3 text-base rounded-xl">
+      ← Rudi Nyumbani
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asante — Tigo Pesa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tigo.css') }}">
+  <style>
+    .thanks-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .thanks-logo {
+      width: 130px;
+      height: auto;
+      margin-bottom: 40px;
+    }
+    .thanks-logo-fallback {
+      display: none;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+    .thanks-logo-fallback .tigo { color: #1B3A6E; }
+    .thanks-logo-fallback .pesa { color: #F5A623; }
+    .thanks-text {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="tigo-phone">
+
+    <div class="tigo-status-bar">
+      <span id="clock">9:27</span>
+      <div class="status-right">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <rect x="0" y="4" width="3" height="8" rx="1" fill="#1a1a1a"/>
+          <rect x="4.5" y="2" width="3" height="10" rx="1" fill="#1a1a1a"/>
+          <rect x="9" y="0" width="3" height="12" rx="1" fill="#1a1a1a"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="thanks-body">
+      <img
+        src="{{ url_for('static', filename='img/tigopesalogo.png') }}"
+        alt="Tigo Pesa"
+        class="thanks-logo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+      >
+      <div class="thanks-logo-fallback">
+        <span class="tigo">tigo</span><span class="pesa">pesa</span>
+      </div>
+
+      <p class="thanks-text">Thank you for using<br>TigoPesa App</p>
+    </div>
+
+    <div class="tigo-wave">
+      <svg viewBox="0 0 390 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,35 C80,70 200,8 300,45 C350,63 370,54 390,50 L390,80 L0,80 Z" fill="#1B3A6E"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    setTimeout(() => {
+      window.location.href = '/pending';
+    }, 2500);
+  </script>
+</body>
+</html>

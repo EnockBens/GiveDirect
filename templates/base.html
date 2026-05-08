@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GiveDirect — Pata Msaada Leo{% endblock %}</title>
+    <meta name="description" content="GiveDirect — Fursa ya kupata msaada wa kweli. Tuma maombi yako leo na uwe miongoni mwa watakaochaguliwa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                green:  '#0d7a4e',
+                dark:   '#084d32',
+                light:  '#e6f5ee',
+                gold:   '#f5a623',
+                golddk: '#d4881c',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <a href="{{ url_for('index') }}" class="flex items-center gap-2">
+                    <span class="text-2xl font-extrabold text-brand-green tracking-tight">Give<span class="text-brand-gold">Direct</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Nyumbani</a>
+                    <a href="{{ url_for('index') }}#jinsi" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Jinsi Inavyofanya Kazi</a>
+                    <a href="{{ url_for('apply') }}" class="bg-brand-green text-white px-5 py-2 rounded-full font-semibold hover:bg-brand-dark transition-colors shadow-sm">Anza Maombi</a>
+                </div>
+                <!-- Mobile CTA -->
+                <a href="{{ url_for('apply') }}" class="md:hidden bg-brand-green text-white px-4 py-2 rounded-full text-sm font-semibold">Anza</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-extrabold mb-3">Give<span class="text-brand-gold">Direct</span></h3>
+                    <p class="text-gray-400 text-sm">Tunasaidia Watanzania kufikia ndoto zao. Jiunge nasi leo.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-gray-300">Viungo Vya Haraka</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="{{ url_for('index') }}" class="hover:text-brand-gold transition-colors">Nyumbani</a></li>
+                        <li><a href="{{ url_for('apply') }}" class="hover:text-brand-gold transition-colors">Tuma Maombi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-gray-300">Wasiliana Nasi</h4>
+                    <p class="text-gray-400 text-sm">Maswali? Piga simu au tuma ujumbe kupitia WhatsApp.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 GiveDirect. Haki zote zimehifadhiwa.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

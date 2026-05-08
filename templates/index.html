@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}GiveDirect — Pata Nafasi ya Kupata Msaada{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-bg text-white py-24 sm:py-32">
+  <div class="max-w-4xl mx-auto px-5 text-center relative z-10">
+
+    <!-- Eyebrow badge -->
+    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-semibold mb-8 animate-float badge-bounce">
+      <span class="w-2 h-2 rounded-full bg-brand-gold inline-block"></span>
+      Nafasi za wiki hii bado zinapatikana
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 animate-float2">
+      Pata Nafasi ya Kupata<br>
+      <span class="text-brand-gold">Msaada Kupitia GiveDirect</span>
+    </h1>
+
+    <p class="text-lg sm:text-xl text-green-100 mb-10 max-w-2xl mx-auto animate-float3">
+      Tuma maombi yako leo na uwe miongoni mwa watakaochaguliwa kupata msaada wa kweli kwa mipango yako.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-float4">
+      <a href="{{ url_for('apply') }}"
+         id="hero-cta"
+         class="gd-btn gd-btn-gold pulse-cta inline-flex items-center justify-center gap-2 text-lg px-10 py-4 rounded-2xl w-auto shadow-xl">
+        🚀 Anza Maombi
+      </a>
+      <a href="#jinsi"
+         class="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-white/10 transition-colors">
+        Jifunze Zaidi ↓
+      </a>
+    </div>
+
+    <!-- Mini trust indicators -->
+    <div class="flex flex-wrap justify-center gap-6 mt-12 text-sm text-green-200 animate-float4">
+      <span>✅ Bila Ada</span>
+      <span>🔒 Salama 100%</span>
+      <span>⚡ Jibu Haraka</span>
+      <span>📱 Rahisi kwa Simu</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section class="bg-white py-14">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="grid grid-cols-3 gap-4 sm:gap-8 text-center">
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-brand-green">500+</div>
+        <div class="text-sm sm:text-base text-gray-500 mt-1">Watu Waliosaidiwa</div>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-brand-green">~48h</div>
+        <div class="text-sm sm:text-base text-gray-500 mt-1">Muda wa Kujibu</div>
+      </div>
+      <div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-brand-green">TZS 2M</div>
+        <div class="text-sm sm:text-base text-gray-500 mt-1">Kiasi cha Juu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== URGENCY BANNER ===== -->
+<div class="urgency-bar urgency-flash flex items-center justify-center gap-3">
+  <span class="text-xl">⏳</span>
+  <span>Nafasi ni chache – Nafasi za wiki hii zinaisha hivi karibuni. Usikose!</span>
+</div>
+
+<!-- ===== TRUST SECTION ===== -->
+<section class="bg-brand-light py-16" id="kuhusu">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">Sisi Ni Nani?</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Tunachagua washiriki wachache kila wiki kusaidia mawazo yao, biashara zao, na mahitaji yao ya kweli.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-7 shadow-sm card-hover text-center">
+        <div class="text-4xl mb-4">🎯</div>
+        <h3 class="font-bold text-lg text-gray-800 mb-2">Msaada wa Kweli</h3>
+        <p class="text-gray-500 text-sm">Tunasaidia watu waliochaguliwa kupata msaada unaofaa mipango yao.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 shadow-sm card-hover text-center">
+        <div class="text-4xl mb-4">🔒</div>
+        <h3 class="font-bold text-lg text-gray-800 mb-2">Salama na Uaminifu</h3>
+        <p class="text-gray-500 text-sm">Taarifa zako zinalindwa. Hatushirikishi na mtu yeyote bila ruhusa yako.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-7 shadow-sm card-hover text-center">
+        <div class="text-4xl mb-4">📲</div>
+        <h3 class="font-bold text-lg text-gray-800 mb-2">Rahisi Kupitia Simu</h3>
+        <p class="text-gray-500 text-sm">Tuma maombi yako kwa dakika chache tu kupitia simu yako ya kawaida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="bg-white py-16" id="jinsi">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">Jinsi Inavyofanya Kazi</h2>
+      <p class="text-gray-500">Hatua tatu rahisi — na wewe unaweza kuwa mshiriki wetu ujao</p>
+    </div>
+    <div class="space-y-6">
+      <div class="flex items-start gap-5 bg-gray-50 rounded-2xl p-6 card-hover">
+        <div class="step-num">1</div>
+        <div>
+          <h3 class="font-bold text-lg text-gray-800 mb-1">Jaza Fomu Fupi</h3>
+          <p class="text-gray-500 text-sm">Weka jina lako, namba ya Tigo Pesa, na elezea kwa ufupi mpango wako. Inachukua dakika 2 tu.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5 bg-gray-50 rounded-2xl p-6 card-hover">
+        <div class="step-num">2</div>
+        <div>
+          <h3 class="font-bold text-lg text-gray-800 mb-1">Timu Yetu Inakupitia</h3>
+          <p class="text-gray-500 text-sm">Wataalamu wetu wanachunguza maombi yako na kuchagua wanaostahili zaidi kila wiki.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5 bg-gray-50 rounded-2xl p-6 card-hover">
+        <div class="step-num">3</div>
+        <div>
+          <h3 class="font-bold text-lg text-gray-800 mb-1">Pokea Msaada Wako</h3>
+          <p class="text-gray-500 text-sm">Ukichaguliwa, tutawasiliana nawe kupitia Tigo Pesa haraka iwezekanavyo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="bg-brand-light py-16" id="ushuhuda">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">Wanasema Nini?</h2>
+      <p class="text-gray-500">Maneno ya watu walioshiriki GiveDirect</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+        <div class="stars text-lg mb-3">★★★★★</div>
+        <p class="text-gray-700 text-sm mb-4 italic">"Sikuamini mwanzoni, lakini nilipokea msaada ndani ya siku 2. Nilinunua vifaa vya biashara yangu. Asante GiveDirect!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-green flex items-center justify-center text-white font-bold text-sm">AM</div>
+          <div>
+            <div class="font-semibold text-sm text-gray-800">Amina M.</div>
+            <div class="text-xs text-gray-400">Dar es Salaam</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+        <div class="stars text-lg mb-3">★★★★★</div>
+        <p class="text-gray-700 text-sm mb-4 italic">"Fomu ilikuwa rahisi sana. Nilijaza kwa simu yangu ya zamani bila tatizo. Nilianza mradi wangu baada ya wiki moja."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-gold flex items-center justify-center text-white font-bold text-sm">JK</div>
+          <div>
+            <div class="font-semibold text-sm text-gray-800">Joseph K.</div>
+            <div class="text-xs text-gray-400">Mwanza</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+        <div class="stars text-lg mb-3">★★★★★</div>
+        <p class="text-gray-700 text-sm mb-4 italic">"Nilitaka kusaidia familia yangu. GiveDirect walinisaidia bila masharti magumu. Ninawaambia marafiki zangu wote."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-green flex items-center justify-center text-white font-bold text-sm">FN</div>
+          <div>
+            <div class="font-semibold text-sm text-gray-800">Fatuma N.</div>
+            <div class="text-xs text-gray-400">Arusha</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="hero-bg text-white py-20">
+  <div class="max-w-2xl mx-auto px-5 text-center">
+    <div class="text-5xl mb-5">🌟</div>
+    <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Uko Tayari?</h2>
+    <p class="text-green-100 text-lg mb-8">Usikose nafasi yako. Nafasi ni chache kila wiki — jiunge leo.</p>
+    <a href="{{ url_for('apply') }}"
+       id="bottom-cta"
+       class="inline-flex items-center gap-2 bg-brand-gold text-white px-10 py-4 rounded-2xl text-lg font-bold hover:bg-brand-golddk transition-colors shadow-xl">
+      Tuma Maombi Yako Sasa →
+    </a>
+  </div>
+</section>
+
+{% endblock %}

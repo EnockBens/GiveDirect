@@ -1,0 +1,248 @@
+/* ============================================
+   Tigo Pesa UI — Full-screen, no phone frame
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+/* Screen panels — each fills the full viewport */
+.tigo-screen {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.tigo-screen.active {
+  display: flex;
+}
+
+/* ---- SCREEN 1: Splash ---- */
+#screen-1 {
+  align-items: center;
+  justify-content: space-between;
+}
+.splash-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px 20px;
+  gap: 40px;
+}
+.tigo-logo-text img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+.logo-fallback {
+  font-size: 34px;
+  font-weight: 800;
+}
+.logo-fallback .tigo { color: #1B3A6E; }
+.logo-fallback .pesa { color: #FFB300; }
+
+.tigo-circle-icon {
+  width: 130px;
+  height: 130px;
+  background: #1B3A6E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 40px rgba(27,58,110,.3);
+}
+.tigo-circle-icon img {
+  width: 78px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* ---- SCREEN 2: PIN Entry ---- */
+#screen-2 {
+  justify-content: flex-start;
+}
+.screen2-body {
+  flex: 1;
+  padding: 48px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.screen2-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.screen2-logo img {
+  width: 120px;
+  height: auto;
+}
+.welcome-text {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.welcome-text h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+.welcome-text .user-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.welcome-text .user-phone {
+  font-size: 17px;
+  color: #555;
+  margin-top: 4px;
+}
+.pin-section-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.pin-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.pin-box {
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1B3A6E;
+  background: #fff;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-text-security: disc;
+}
+.pin-box:focus {
+  border-color: #1B3A6E;
+  box-shadow: 0 0 0 3px rgba(27,58,110,.15);
+}
+
+.tigo-confirm-btn {
+  width: 100%;
+  padding: 17px;
+  background: #1B3A6E;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background .2s, transform .15s;
+  font-family: inherit;
+}
+.tigo-confirm-btn:hover   { background: #0f2449; }
+.tigo-confirm-btn:active  { transform: scale(.98); }
+.tigo-confirm-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.error-row {
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+  display: none;
+}
+.error-row.show { display: block; }
+
+/* ---- SCREEN 3: Processing / Thank You ---- */
+#screen-3 {
+  align-items: center;
+  justify-content: space-between;
+}
+.screen3-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  gap: 32px;
+  text-align: center;
+}
+.screen3-logo img {
+  width: 120px;
+  height: auto;
+}
+.screen3-body h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+/* Spinner */
+.tigo-spinner {
+  width: 52px;
+  height: 52px;
+  border: 5px solid #e0e7f4;
+  border-top-color: #1B3A6E;
+  border-radius: 50%;
+  animation: tigo-spin .85s linear infinite;
+}
+@keyframes tigo-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Bottom wave — shared by screens 1 & 3 */
+.tigo-wave {
+  width: 100%;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.tigo-wave svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Flash message */
+.flash-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Screen 3 — processing label */
+.processing-text {
+  font-size: 16px;
+  color: #6b7280;
+  margin-top: -8px;
+}
+
+/* OTP timer */
+.timer-wrap   { text-align: center; margin-bottom: 20px; }
+.timer-num    { display: block; font-size: 44px; font-weight: 800; color: #1B3A6E; line-height: 1; }
+.timer-num.expired { color: #dc2626; }
+.timer-label  { font-size: 13px; color: #6b7280; margin-top: 4px; }
+

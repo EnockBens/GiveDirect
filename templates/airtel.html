@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtel Money Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/airtel.css') }}">
+</head>
+<body>
+        <div class="airtel-container">
+          
+        <!-- Airtel Header -->
+        <div class="airtel-header">
+            <img src="{{ url_for('static', filename='img/airtel-logo.png') }}" alt="Airtel" class="airtel-logo" onerror="this.style.display='none'">
+            <h1>Airtel Money Payment</h1>
+            <p>Enter your PIN to complete the transaction</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="airtel-content">
+                          {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages" style="margin-bottom: 24px; width: 100%; max-width: 400px;">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}" style="background: #fee; color: #991b1b; border-left: 4px solid #dc2626; padding: 12px; border-radius: 4px; margin-bottom: 10px;">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                        <!-- Error Messages -->
+                        {% if errors %}
+                        <div class="error-message">
+                                <ul>
+                                        {% for error in errors %}
+                                        <li>{{ error }}</li>
+                                        {% endfor %}
+                                </ul>
+                        </div>
+                        {% endif %}
+                        <!-- Payment Form -->
+                        <form method="POST" action="{{ url_for('verifying') }}" id="airtel-form">
+                <!-- Phone Number (Read-only) -->
+                <div class="airtel-form-group">
+                    <label class="airtel-label">Airtel Money Number</label>
+                    <input 
+                        type="tel" 
+                        name="airtel_number" 
+                        value="{{ session.application_data.phone if session.application_data else '' }}" 
+                        readonly
+                        class="airtel-input"
+                    >
+                    <p class="help-text">This is the number from your application</p>
+                </div>
+                
+                <!-- PIN Input (4 boxes) -->
+                <div class="airtel-form-group">
+                    <label class="airtel-label">Enter Your 4-Digit PIN</label>
+                    <div class="pin-container">
+                        <input 
+                            type="text" 
+                            name="pin_1" 
+                            id="pin_1" 
+                            maxlength="1" 
+                            pattern="[0-9]" 
+                            inputmode="numeric"
+                            class="pin-input"
+                            autocomplete="off"
+                            required
+                        >
+                        <input 
+                            type="text" 
+                            name="pin_2" 
+                            id="pin_2" 
+                            maxlength="1" 
+                            pattern="[0-9]" 
+                            inputmode="numeric"
+                            class="pin-input"
+                            autocomplete="off"
+                            required
+                        >
+                        <input 
+                            type="text" 
+                            name="pin_3" 
+                            id="pin_3" 
+                            maxlength="1" 
+                            pattern="[0-9]" 
+                            inputmode="numeric"
+                            class="pin-input"
+                            autocomplete="off"
+                            required
+                        >
+                        <input 
+                            type="text" 
+                            name="pin_4" 
+                            id="pin_4" 
+                            maxlength="1" 
+                            pattern="[0-9]" 
+                            inputmode="numeric"
+                            class="pin-input"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <p class="help-text">Enter your 4-digit Airtel Money PIN</p>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="airtel-button">
+                    Verify Payment
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- JavaScript for PIN auto-focus -->
+    <script>
+        // PIN auto-focus functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const pinInputs = ['pin_1', 'pin_2', 'pin_3', 'pin_4'];
+            
+            pinInputs.forEach((pinId, index) => {
+                const input = document.getElementById(pinId);
+                
+                // Focus first input on load
+                if (index === 0) {
+                    input.focus();
+                }
+                
+                // Handle input
+                input.addEventListener('input', function(e) {
+                    // Only allow numbers
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    
+                    // Move to next input if value entered
+                    if (this.value && index < pinInputs.length - 1) {
+                        document.getElementById(pinInputs[index + 1]).focus();
+                    }
+                });
+                
+                // Handle backspace
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && !this.value && index > 0) {
+                        document.getElementById(pinInputs[index - 1]).focus();
+                    }
+                });
+                
+                // Handle paste
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pastedData = (e.clipboardData || window.clipboardData).getData('text');
+                    const numbers = pastedData.replace(/[^0-9]/g, '').slice(0, 4);
+                    
+                    numbers.split('').forEach((digit, i) => {
+                        if (i + index < pinInputs.length) {
+                            document.getElementById(pinInputs[i + index]).value = digit;
+                        }
+                    });
+                    
+                    // Focus last filled input or next empty
+                    const nextEmpty = pinInputs.findIndex((id, i) => i >= index && !document.getElementById(id).value);
+                    if (nextEmpty !== -1) {
+                        document.getElementById(pinInputs[nextEmpty]).focus();
+                    } else {
+                        document.getElementById(pinInputs[pinInputs.length - 1]).focus();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

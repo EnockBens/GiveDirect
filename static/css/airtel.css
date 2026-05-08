@@ -1,0 +1,184 @@
+/* Airtel-themed styling - Mobile-first design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #E60012 0%, #C5000F 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.airtel-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.airtel-header {
+    background: linear-gradient(135deg, #E60012 0%, #C5000F 100%);
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+}
+
+.airtel-logo {
+    max-width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.airtel-header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.airtel-header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.airtel-content {
+    padding: 30px 20px;
+}
+
+.airtel-form-group {
+    margin-bottom: 20px;
+}
+
+.airtel-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.airtel-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.airtel-input:focus {
+    outline: none;
+    border-color: #E60012;
+}
+
+.airtel-input[readonly] {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.pin-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.pin-input {
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.pin-input:focus {
+    outline: none;
+    border-color: #E60012;
+    box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.1);
+}
+
+.airtel-button {
+    width: 100%;
+    padding: 16px;
+    background: #E60012;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 20px;
+}
+
+.airtel-button:hover {
+    background: #C5000F;
+}
+
+.airtel-button:active {
+    transform: scale(0.98);
+}
+
+.error-message {
+    background: #fee;
+    border-left: 4px solid #dc2626;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.error-message ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.error-message li {
+    margin: 4px 0;
+}
+
+.help-text {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .airtel-container {
+        border-radius: 8px;
+    }
+    
+    .airtel-header {
+        padding: 20px 15px;
+    }
+    
+    .airtel-header h1 {
+        font-size: 20px;
+    }
+    
+    .airtel-content {
+        padding: 20px 15px;
+    }
+    
+    .pin-input {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
